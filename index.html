@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body {
+            background-image: url("./img/flores.jpg");
+            background-repeat: no-repeat;
+            background-position: 30% 70%;
+            background-size: cover;
+            background-attachment: fixed;
+            margin: 0;
+            min-height: 100vh;
+        }
+        
+        /* Контейнер: на мобильных в колонку, на десктопах в строку */
+        .container {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column-reverse; /* Кнопка назад будет снизу на мобильных для удобства */
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px auto;
+            padding: 0 20px;
+            max-width: 1200px;
+        }
+
+        /* Карточка: на мобильных ширина 100%, авто-высота */
+        .display {
+            padding: 20px;
+            border: 2px solid #fceee5;
+            border-radius: 10px;
+            background-color: #be5869;
+            text-align: center;
+            width: 100%;
+            min-height: 250px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        /* Адаптивные шрифты: мелкие для мобильных, крупные для десктопа */
+        .name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f2f4f8;
+        }
+        .suAuthor {
+            font-size: 20px;
+            font-weight: bolder;
+            font-style: italic;
+            color: #ffd366;
+            margin-top: 10px;
+        }
+
+        /* Кнопки: на мобильных занимают всю ширину, шрифт меньше */
+        .nav-btn {
+            padding: 12px 20px;
+            cursor: pointer;
+            color: #be5869;
+            background-color: #f2f4f8;
+            border: none;
+            border-radius: 8px;
+            font-size: 20px;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .nav-btn:hover {
+            color: #6d012c;
+            background-color: #fceee5;
+        }
+
+        #mensaje, #nameAuthor {
+            transition: opacity 0.5s ease, color 0.5s ease;
+        }
+
+        /* Медиазапросы для экранов больше планшета (Desktop) */
+        @media (min-width: 768px) {
+            .container {
+                flex-direction: row;
+                margin-top: 100px;
+                gap: 10px;
+            }
+            .display {
+                width: 60%;
+                height: 300px;
+            }
+            .nav-btn {
+                width: auto;
+                font-size: 32px;
+                background-color: transparent;
+                color: #be5869;
+            }
+            .nav-btn:hover {
+                background-color: transparent;
+            }
+            .name {
+                font-size: 40px;
+            }
+            .suAuthor {
+                font-size: 30px;
+            }
+        }
+    </style>
+    <title>JS - 5.2</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Добавлен класс nav-btn для стилизации -->
+        <button onclick="vaAtras()" id="atras" class="nav-btn">Atras</button>
+        
+        <div class="display">
+            <h1 class="name" id="mensaje"></h1>
+            <p class="suAuthor" id="nameAuthor"></p>
+            <p id="lastText"></p>
+        </div>
+        
+        <button onclick="vaAdelante()" id="adelante" class="nav-btn">Adelante</button>
+    </div>
+    <script src="./js/app.js"></script>
+</body>
+</html>
